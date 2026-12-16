@@ -3,16 +3,6 @@ const DEFAULT_CANDIDATE_REPOS = [
   "nextonlineworks-dot/GOAT",
 ];
 
-const COUNTRY_PREFIXES = [
-  "251", "254", "256", "255", "234", "233", "971", "966", "27", "20", "91", "44", "1",
-];
-
-const ADMIN_PHONE_SALT = "GOAT_ADMIN_PHONE_SALT_V1:";
-const ADMIN_PHONE_SHA256_HEX =
-  "0682337ae6f18b42454bb412c26cc3929495a183adc9073043663b0697e3c341";
-const ADMIN_PASSWORD_PBKDF2_RECORD =
-  "PBKDF2WithHmacSHA1:100000:MHoO5xbd9Sw0/BaPjW1Gtg==:27dYZ8MvokFGf6GUMQo/BESi+NaVyBbo4jVYOilQpc4=";
-
 function getCandidateRepos(env) {
   const configured = (env && typeof env.GITHUB_REPO === "string" && env.GITHUB_REPO.trim())
     ? [env.GITHUB_REPO.trim()]
@@ -25,79 +15,6 @@ function getCandidateRepos(env) {
     }
   }
   return configured;
-}
-
-export function normalizePhone(rawPhone) {
-  const trimmed = String(rawPhone || "").trim().toUpperCase();
-  if (trimmed === "ALL") return "ALL";
-  let digits = trimmed.replace(/\D+/g, "");
-  if (!digits) return "";
-  for (const prefix of COUNTRY_PREFIXES) {
-    if (digits.startsWith(prefix) && digits.length - prefix.length >= 9) {
-      digits = digits.slice(prefix.length);
-      break;
-    }
-  }
-  digits = digits.replace(/^0+/, "");
-  return digits || "0";
-}
-
-function constantTimeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) {
-    diff |= a[i] ^ b[i];
-  }
-  return diff === 0;
-}
-
-function hexToBytes(hex) {
-  const bytes = new Uint8Array(hex.length / 2);
-  for (let i = 0; i < bytes.length; i++) {
-    bytes[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
-  }
-  return bytes;
-}
-
-function base64ToBytes(b64) {
-  const binary = atob(b64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-export async function isReservedAdminPhone(rawPhone) {
-  const canonical = normalizePhone(rawPhone);
-  if (!canonical || canonical === "ALL") return false;
-  const data = new TextEncoder().encode(ADMIN_PHONE_SALT + canonical);
-  const actual = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-  const expected = hexToBytes(ADMIN_PHONE_SHA256_HEX);
-  return constantTimeEqual(actual, expected);
-}
-
-export async function verifyAdminCredentials(rawPhone, rawPassword) {
-  if (!(await isReservedAdminPhone(rawPhone))) return false;
-  const parts = ADMIN_PASSWORD_PBKDF2_RECORD.split(":");
-  if (parts.length !== 4) return false;
-  const iterations = parseInt(parts[1], 10);
-  const salt = base64ToBytes(parts[2]);
-  const expectedHash = base64ToBytes(parts[3]);
-  const hashName = parts[0].includes("SHA256") ? "SHA-256" : "SHA-1";
-  const keyMaterial = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(String(rawPassword || "")),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
-  );
-  const derivedBits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: hashName, salt, iterations },
-    keyMaterial,
-    expectedHash.length * 8,
-  );
-  return constantTimeEqual(new Uint8Array(derivedBits), expectedHash);
 }
 
 async function resolveLatestRelease(env) {
@@ -138,7 +55,7 @@ async function resolveLatestRelease(env) {
         guidePdfUrl: "/GOAT_APK_Complete_Guide.pdf",
       };
     } catch {
-      // try next repo
+      // Try next repository
     }
   }
 
@@ -195,7 +112,7 @@ async function handleApkDownload(request, env) {
         });
       }
     } catch {
-      // try next mirror URL
+      // Try next mirror URL
     }
   }
 
@@ -220,7 +137,7 @@ export default {
     if (path === "/api/health") {
       return jsonResponse({
         ok: true,
-        service: "GOAT Web App & Android APK Hub",
+        service: "GOAT Official Android APK Portal",
         timestamp: new Date().toISOString(),
       });
     }
@@ -230,30 +147,15 @@ export default {
       return jsonResponse(release, 200);
     }
 
-    if (path === "/api/crypto/verify-admin" && request.method === "POST") {
-      try {
-        const body = await request.json();
-        const phone = String(body?.phone || "");
-        const password = String(body?.password || "");
-        const reserved = await isReservedAdminPhone(phone);
-        const valid = reserved ? await verifyAdminCredentials(phone, password) : false;
-        return jsonResponse({ ok: valid, isAdminPhone: reserved });
-      } catch {
-        return jsonResponse({ ok: false, isAdminPhone: false }, 400);
-      }
-    }
-
     if (path === "/GOAT.apk" || path === "/download" || path === "/download/GOAT.apk") {
       return handleApkDownload(request, env);
     }
 
-    // Try serving static asset from ./web-dist first
     if (env && env.ASSETS) {
       const assetResponse = await env.ASSETS.fetch(request);
       if (assetResponse.status !== 404) {
         return assetResponse;
       }
-      // Fallback to SPA root index.html for client-side routes
       if (request.method === "GET") {
         const indexUrl = new URL("/", url.origin);
         return env.ASSETS.fetch(new Request(indexUrl.toString(), request));

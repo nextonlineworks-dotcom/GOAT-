@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GOAT — Play Online or Download Android APK</title>
-  <meta name="description" content="Play GOAT directly in your browser or download the official GOAT.apk for Android. Tap-Tap, Fortune Wheel, VIP Levels, Invitation & Gift Bonus, and Wallet." />
+  <title>GOAT — Install Official Android APK</title>
+  <meta name="description" content="Download and install the official GOAT Android APK (GOAT.apk). All GOAT features — Tap-to-Earn, Games, VIP Levels, Inviter & Gift Bonuses, and Wallet — are available inside the Android app." />
   <meta name="theme-color" content="#090E16" />
-  <link rel="icon" type="image/svg+xml" href="/goat-logo.svg" />
+  <link rel="icon" type="image/png" href="/goat-logo-round.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,9 +15,166 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div id="app"></div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand-group" aria-label="GOAT Official Android APK">
+          <img src="/goat-logo-round.png" alt="GOAT Logo" class="brand-logo" width="40" height="40" />
+          <div>
+            <div class="brand-title">GOAT</div>
+            <div class="brand-subtitle">Official Android APK</div>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch Light or Dark theme" title="Toggle theme">
+            <span id="theme-icon" aria-hidden="true">☀️</span>
+          </button>
+          <a href="/GOAT.apk" download="GOAT.apk" class="top-download-btn">
+            <span>Download APK</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <section class="hero-card" aria-labelledby="hero-heading">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="apk-badge-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Android App Required to Access Features</span>
+        </div>
+
+        <div class="hero-logo-frame">
+          <img src="/goat-logo-round.png" alt="GOAT Official App Icon" class="hero-logo-img" width="116" height="116" />
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">Install the GOAT App</h1>
+        <p class="hero-desc">
+          All GOAT features run exclusively inside the official Android application.
+          Download and install <strong>GOAT.apk</strong> below to register, play, earn GOAT Coins, and manage your wallet.
+        </p>
+
+        <div class="release-strip" id="release-meta" aria-live="polite">
+          <span class="meta-chip" id="meta-version">Latest Release</span>
+          <span class="meta-chip" id="meta-size">Android 8.0+ APK</span>
+          <span class="meta-chip mono" id="meta-file">GOAT.apk</span>
+        </div>
+
+        <div class="cta-stack">
+          <a href="/GOAT.apk" download="GOAT.apk" id="primary-download-btn" class="primary-apk-btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            <div class="btn-label-group">
+              <span class="btn-main-text">Download GOAT.apk</span>
+              <span class="btn-sub-text" id="download-subtext">Tap here to install the Android app</span>
+            </div>
+          </a>
+
+          <div class="secondary-actions">
+            <a href="/GOAT_APK_Complete_Guide.pdf" target="_blank" rel="noopener" class="secondary-btn">
+              <span>Complete Guide (PDF)</span>
+            </a>
+            <a href="https://github.com/medrockonlineworks-cyber/GOAT/releases/latest/download/GOAT.apk" id="mirror-download-link" target="_blank" rel="noopener" class="secondary-btn">
+              <span>GitHub Mirror</span>
+            </a>
+            <button type="button" id="share-site-btn" class="secondary-btn">
+              <span>Share Link</span>
+            </button>
+            <a href="https://t.me/GOATSupportOfficial" target="_blank" rel="noopener" class="secondary-btn support-btn">
+              <span>Telegram Support</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card install-card" aria-labelledby="install-heading">
+        <div class="card-header">
+          <img src="/goat-logo.jpg" alt="GOAT Emblem" class="mini-emblem" width="36" height="36" />
+          <div>
+            <h2 id="install-heading" class="section-title">How to Install GOAT.apk</h2>
+            <p class="section-subtitle">Follow these 3 quick steps after tapping Download GOAT.apk</p>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Download the APK</h3>
+              <p>Tap <strong>Download GOAT.apk</strong> above and wait a few seconds for the download notification to complete.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Open from Downloads</h3>
+              <p>Tap <strong>GOAT.apk</strong> in your browser Downloads bar or open your phone's <strong>Files → Downloads</strong> folder.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Allow &amp; Install</h3>
+              <p>If prompted, enable <strong>Allow from this source</strong>, tap <strong>Install</strong>, and launch GOAT from your home screen.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card features-card" aria-labelledby="features-heading">
+        <div class="card-header-simple">
+          <h2 id="features-heading" class="section-title">Inside the GOAT Android App</h2>
+          <p class="section-subtitle">Download the APK to unlock every feature directly on your Android device.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-tile">
+            <div class="feature-tag">Earn</div>
+            <h3>Tap-to-Earn &amp; Boosters</h3>
+            <p>Tap the golden goat emblem, upgrade Multi-Tap power, and activate Daily Recharge &amp; 2× Fever boosts.</p>
+          </div>
+          <div class="feature-tile">
+            <div class="feature-tag">Play</div>
+            <h3>Fortune Wheel &amp; Games</h3>
+            <p>Spin the Fortune Wheel, open Mystery Boxes, and play Tap Sprint and Lucky Guess inside the app.</p>
+          </div>
+          <div class="feature-tile">
+            <div class="feature-tag">VIP &amp; Invite</div>
+            <h3>VIP Levels &amp; Gift Codes</h3>
+            <p>Climb Bronze to Diamond tiers, invite friends via APK share, and redeem Inviter &amp; Gift bonuses.</p>
+          </div>
+          <div class="feature-tile">
+            <div class="feature-tag">Wallet</div>
+            <h3>ETB &amp; Global Payouts</h3>
+            <p>Exchange GOAT Coins to ETB and request withdrawals via Telebirr, CBE, Dashen Bank, or Coop.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/goat-logo-round.png" alt="GOAT Icon" width="24" height="24" class="footer-icon" />
+          <span>GOAT Official Android Portal</span>
+        </div>
+        <div class="footer-links">
+          <a href="/GOAT.apk" download="GOAT.apk">Direct APK</a>
+          <span aria-hidden="true">•</span>
+          <a href="/GOAT_APK_Complete_Guide.pdf" target="_blank" rel="noopener">App Guide</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://t.me/GOATSupportOfficial" target="_blank" rel="noopener">@GOATSupportOfficial</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
-  <div id="modal-root"></div>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/main.js"></script>
 </body>
 </html>
