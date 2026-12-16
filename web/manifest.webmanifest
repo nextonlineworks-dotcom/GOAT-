@@ -1,0 +1,17 @@
+{
+  "name": "GOAT — Tap, Games & Wallet",
+  "short_name": "GOAT",
+  "description": "Play GOAT in your browser or download the official Android APK.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090E16",
+  "theme_color": "#FFC212",
+  "icons": [
+    {
+      "src": "/goat-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
