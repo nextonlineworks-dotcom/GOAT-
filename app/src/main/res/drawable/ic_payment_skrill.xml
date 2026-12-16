@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Signature Skrill Deep Plum background -->
+    <path
+        android:fillColor="#811E68"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Subtle luminous corner sheen -->
+    <path
+        android:fillColor="#9B277D"
+        android:pathData="M0,0 L48,0 L48,18 C34,26 16,22 0,28 Z" />
+    <!-- Bold stylized Skrill S emblem -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32.4,16.4 C30.4,14.8 27.6,14 24.6,14 C21.2,14 19.3,15.3 19.3,17.2 C19.3,19.1 21.1,19.9 25.4,20.8 C31.4,22.1 35.2,24.2 35.2,29.5 C35.2,35.2 30.2,38.5 23.2,38.5 C18.8,38.5 14.9,37.2 12.6,35.2 L15.6,30.6 C17.7,32.2 20.5,33.2 23.4,33.2 C26.8,33.2 28.9,31.9 28.9,29.8 C28.9,27.8 27.2,26.9 22.8,25.9 C16.7,24.6 13.1,22.6 13.1,17.4 C13.1,12.1 17.8,8.8 24.7,8.8 C28.6,8.8 32.1,9.8 34.8,11.6 Z" />
+</vector>

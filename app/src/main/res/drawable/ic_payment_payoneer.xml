@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Crisp white background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Payoneer multi-color signature ring (6 smooth segments) -->
+    <!-- Top-right Orange-Red -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF4800"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M24,10 A14,14 0 0,1 36.12,17" />
+    <!-- Mid-right Magenta -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#E10098"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M36.12,17 A14,14 0 0,1 36.12,31" />
+    <!-- Bottom-right Violet -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#6C2BD9"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M36.12,31 A14,14 0 0,1 24,38" />
+    <!-- Bottom-left Cyan Blue -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00B4D8"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M24,38 A14,14 0 0,1 11.88,31" />
+    <!-- Mid-left Vibrant Green -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#52B788"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M11.88,31 A14,14 0 0,1 11.88,17" />
+    <!-- Top-left Golden Yellow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFB703"
+        android:strokeWidth="6.2"
+        android:strokeLineCap="butt"
+        android:pathData="M11.88,17 A14,14 0 0,1 24,10" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "GOAT",
+  "description": "GOAT coin earning platform (50 taps = 1 coin) with mini-games, daily tasks, coin-only VIP levels, currency exchange, universal payments, country-aware bank transfers, leaderboard, and Amharic support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

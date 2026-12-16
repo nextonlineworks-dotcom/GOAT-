@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Signature Tether Emerald Teal background -->
+    <path
+        android:fillColor="#26A17B"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Tether T top bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13,11.5 L35,11.5 L35,16.5 L26.6,16.5 L26.6,22.2 C32.3,22.5 36.5,23.8 36.5,25.5 C36.5,27.2 32.3,28.5 26.6,28.8 L26.6,37.5 L21.4,37.5 L21.4,28.8 C15.7,28.5 11.5,27.2 11.5,25.5 C11.5,23.8 15.7,22.5 21.4,22.2 L21.4,16.5 L13,16.5 Z" />
+    <!-- Inner elliptical cutout of Tether ring -->
+    <path
+        android:fillColor="#26A17B"
+        android:pathData="M24,23.6 C18.5,23.6 14.4,24.4 14.4,25.3 C14.4,26.2 18.5,27 24,27 C29.5,27 33.6,26.2 33.6,25.3 C33.6,24.4 29.5,23.6 24,23.6 Z" />
+    <!-- T stem crossing cleanly over the top of the ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M21.4,20.5 L26.6,20.5 L26.6,26.4 L21.4,26.4 Z" />
+</vector>

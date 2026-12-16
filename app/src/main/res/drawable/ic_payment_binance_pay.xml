@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Signature Binance Charcoal backdrop -->
+    <path
+        android:fillColor="#181A20"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Top diamond chevron -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M24,8 L33.5,17.5 L29.9,21.1 L24,15.2 L18.1,21.1 L14.5,17.5 Z" />
+    <!-- Bottom diamond chevron -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M24,40 L14.5,30.5 L18.1,26.9 L24,32.8 L29.9,26.9 L33.5,30.5 Z" />
+    <!-- Center diamond -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M24,20.2 L27.8,24 L24,27.8 L20.2,24 Z" />
+    <!-- Left diamond -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M11.6,20.4 L15.2,24 L11.6,27.6 L8,24 Z" />
+    <!-- Right diamond -->
+    <path
+        android:fillColor="#F3BA2F"
+        android:pathData="M36.4,20.4 L40,24 L36.4,27.6 L32.8,24 Z" />
+</vector>

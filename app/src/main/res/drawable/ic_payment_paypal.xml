@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Clean white background -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M0,0h48v48h-48z" />
+    <!-- Back primary PayPal P in Deep Navy -->
+    <path
+        android:fillColor="#003087"
+        android:pathData="M16.5,8.5 L27.2,8.5 C32.6,8.5 35.6,11.1 34.7,16.1 C33.8,21.4 30.1,24.2 24.4,24.2 L20.5,24.2 L18.5,35.5 C18.3,36.4 17.6,37 16.7,37 L11.8,37 C11.1,37 10.6,36.4 10.7,35.7 L14.9,10.2 C15.1,9.2 15.7,8.5 16.5,8.5 Z" />
+    <!-- Front overlapping PayPal P in Bright Azure -->
+    <path
+        android:fillColor="#009CDE"
+        android:pathData="M21.8,15.5 L31.2,15.5 C36.1,15.5 38.7,17.8 37.9,22.4 C37.1,27.1 33.7,29.6 28.5,29.6 L24.8,29.6 L23.1,38.8 C22.9,39.5 22.3,40 21.6,40 L17.3,40 C16.7,40 16.2,39.5 16.3,38.8 L19.9,17.1 C20.1,16.2 20.9,15.5 21.8,15.5 Z" />
+    <!-- Intersection region in PayPal Royal Blue -->
+    <path
+        android:fillColor="#005EA6"
+        android:pathData="M21.8,15.5 L34.7,15.5 C34.7,15.7 34.7,15.9 34.7,16.1 C33.8,21.4 30.1,24.2 24.4,24.2 L20.5,24.2 L18.8,33.6 L19.9,17.1 C20.1,16.2 20.9,15.5 21.8,15.5 Z" />
+</vector>
