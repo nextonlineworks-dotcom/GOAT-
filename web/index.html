@@ -166,6 +166,24 @@
     </footer>
   </div>
 
+  <div id="share-modal" class="share-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="share-modal">
+      <div class="share-modal-head">
+        <h2 id="share-modal-title">Share GOAT Download Link</h2>
+        <button type="button" id="share-modal-close" class="icon-btn" aria-label="Close share dialog">✕</button>
+      </div>
+      <p class="share-modal-desc">Send this official link to friends so they can download and install GOAT.apk:</p>
+      <div class="share-url-row">
+        <input id="share-url-input" type="text" readonly class="share-url-input mono" aria-label="GOAT download link" />
+        <button type="button" id="share-copy-btn" class="top-download-btn">Copy</button>
+      </div>
+      <div class="share-social-row">
+        <a id="share-telegram-link" href="#" target="_blank" rel="noopener" class="secondary-btn support-btn">Share via Telegram</a>
+        <a id="share-whatsapp-link" href="#" target="_blank" rel="noopener" class="secondary-btn">Share via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
   <script type="module" src="/main.js"></script>
 </body>

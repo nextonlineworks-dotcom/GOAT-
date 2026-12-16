@@ -92,20 +92,32 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+private tailrec fun Context.findActivity(): android.app.Activity? = when (this) {
+    is android.app.Activity -> this
+    is android.content.ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 private fun launchTextShareSheet(
     context: Context,
     subject: String,
     message: String,
-) {
+): Boolean {
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_SUBJECT, subject)
         putExtra(Intent.EXTRA_TEXT, message)
     }
+    val activity = context.findActivity()
     val chooser = Intent.createChooser(sendIntent, subject).apply {
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (activity == null) {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
     }
-    runCatching { context.startActivity(chooser) }
+    return runCatching {
+        (activity ?: context).startActivity(chooser)
+        true
+    }.getOrDefault(false)
 }
 
 /**
@@ -156,7 +168,7 @@ private fun launchApkWithMessageShareSheet(
     apkUri: Uri,
     subject: String,
     message: String,
-) {
+): Boolean {
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = "application/vnd.android.package-archive"
         putExtra(Intent.EXTRA_STREAM, apkUri)
@@ -165,10 +177,17 @@ private fun launchApkWithMessageShareSheet(
         clipData = ClipData.newRawUri("GOAT.apk", apkUri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
+    val activity = context.findActivity()
     val chooser = Intent.createChooser(sendIntent, subject).apply {
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        if (activity == null) {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
     }
-    runCatching { context.startActivity(chooser) }
+    return runCatching {
+        (activity ?: context).startActivity(chooser)
+        true
+    }.getOrDefault(false)
 }
 
 /**
@@ -718,6 +737,47 @@ fun WalletGiftBonusPanel(
                         }
                     }
 
+                    OutlinedButton(
+                        onClick = {
+                            val msg = InviteGiftCodeEngine.buildInviteShareMessage(
+                                inviterName = displayName,
+                                inviterCode = myInviterCode,
+                                useWebsiteLinkOnly = true,
+                            )
+                            clipboard.setText(AnnotatedString(msg))
+                            onRecordInviterCodeCopy()
+                            onShowToast(strings.inviterCodeCopiedToast, true)
+                            launchTextShareSheet(
+                                context = context,
+                                subject = strings.shareApkAndCodeCta,
+                                message = msg,
+                            )
+                        },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, extended.emerald.copy(alpha = 0.65f)),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .defaultMinSize(minHeight = 48.dp)
+                            .testTag("share_website_link_direct_button"),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Language,
+                            contentDescription = null,
+                            tint = extended.emeraldText,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "${stringResource(R.string.share_website_link_title)} (${InviteGiftCodeEngine.APK_DOWNLOAD_URL})",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = extended.emeraldText,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
                     if (showShareMethodDialog) {
                         AlertDialog(
                             onDismissRequest = { showShareMethodDialog = false },
@@ -736,7 +796,6 @@ fun WalletGiftBonusPanel(
                                     )
                                     Button(
                                         onClick = {
-                                            showShareMethodDialog = false
                                             val msg = InviteGiftCodeEngine.buildInviteShareMessage(
                                                 inviterName = displayName,
                                                 inviterCode = myInviterCode,
@@ -745,11 +804,15 @@ fun WalletGiftBonusPanel(
                                             clipboard.setText(AnnotatedString(msg))
                                             onRecordInviterCodeCopy()
                                             onShowToast(strings.inviterCodeCopiedToast, true)
-                                            launchTextShareSheet(
-                                                context = context,
-                                                subject = strings.shareApkAndCodeCta,
-                                                message = msg,
-                                            )
+                                            showShareMethodDialog = false
+                                            coroutineScope.launch {
+                                                delay(60)
+                                                launchTextShareSheet(
+                                                    context = context,
+                                                    subject = strings.shareApkAndCodeCta,
+                                                    message = msg,
+                                                )
+                                            }
                                         },
                                         shape = RoundedCornerShape(14.dp),
                                         colors = ButtonDefaults.buttonColors(

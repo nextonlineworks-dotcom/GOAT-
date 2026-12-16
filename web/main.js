@@ -63,6 +63,48 @@ async function hydrateReleaseMetadata() {
   }
 }
 
+async function copyTextSafe(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall back to execCommand below
+    }
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function openShareModal(shareUrl) {
+  const modal = document.getElementById("share-modal");
+  const urlInput = document.getElementById("share-url-input");
+  const tgLink = document.getElementById("share-telegram-link");
+  const waLink = document.getElementById("share-whatsapp-link");
+
+  const shareMessage = "Download and install the official GOAT Android APK (GOAT.apk) here:";
+  if (urlInput) urlInput.value = shareUrl;
+  if (tgLink) {
+    tgLink.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareMessage)}`;
+  }
+  if (waLink) {
+    waLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareMessage} ${shareUrl}`)}`;
+  }
+  if (modal) modal.hidden = false;
+}
+
 function initPortal() {
   let savedTheme = "dark";
   try {
@@ -83,6 +125,23 @@ function initPortal() {
     showToast("Downloading GOAT.apk — open the file after download to install.");
   });
 
+  const shareModal = document.getElementById("share-modal");
+  const shareModalClose = document.getElementById("share-modal-close");
+  const shareCopyBtn = document.getElementById("share-copy-btn");
+  const shareUrlInput = document.getElementById("share-url-input");
+
+  shareModalClose?.addEventListener("click", () => {
+    if (shareModal) shareModal.hidden = true;
+  });
+  shareModal?.addEventListener("click", (ev) => {
+    if (ev.target === shareModal) shareModal.hidden = true;
+  });
+  shareCopyBtn?.addEventListener("click", async () => {
+    const link = shareUrlInput?.value || window.location.origin;
+    const copied = await copyTextSafe(link);
+    showToast(copied ? "Download link copied to clipboard." : `Share this link: ${link}`);
+  });
+
   const shareBtn = document.getElementById("share-site-btn");
   shareBtn?.addEventListener("click", async () => {
     const url = window.location.origin;
@@ -94,16 +153,15 @@ function initPortal() {
           url,
         });
         return;
-      } catch {
-        // Fall through to clipboard copy if share sheet dismissed
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
       }
     }
-    try {
-      await navigator.clipboard.writeText(url);
+    const copied = await copyTextSafe(url);
+    if (copied) {
       showToast("Download link copied to clipboard.");
-    } catch {
-      showToast(`Share this link: ${url}`);
     }
+    openShareModal(url);
   });
 
   hydrateReleaseMetadata();
