@@ -46,13 +46,19 @@ test("website logos match the exact binary APK launcher and brand logo files", (
   }
 });
 
-test("index.html serves APK download & install instructions with exact APK logo", () => {
+test("index.html serves APK download & install instructions without PDF or GitHub Mirror buttons", () => {
   const html = readFileSync("web-dist/index.html", "utf8");
   assert.match(html, /href="\/GOAT\.apk"/);
   assert.match(html, /src="\/goat-logo-round\.png"/);
   assert.match(html, /src="\/goat-logo\.jpg"/);
   assert.match(html, /Install the GOAT App/i);
   assert.match(html, /How to Install GOAT\.apk/i);
+  assert.match(html, /Share Link/i);
+  assert.match(html, /Telegram Support/i);
+  assert.doesNotMatch(html, /Complete Guide \(PDF\)/i);
+  assert.doesNotMatch(html, /GitHub Mirror/i);
+  assert.doesNotMatch(html, /mirror-download-link/i);
+  assert.doesNotMatch(html, /GOAT_APK_Complete_Guide\.pdf/i);
 });
 
 test("Cloudflare Worker /api/health endpoint responds cleanly", async () => {

@@ -37,7 +37,6 @@ async function hydrateReleaseMetadata() {
   const versionEl = document.getElementById("meta-version");
   const sizeEl = document.getElementById("meta-size");
   const subtextEl = document.getElementById("download-subtext");
-  const mirrorEl = document.getElementById("mirror-download-link");
 
   try {
     const resp = await fetch("/api/release", { cache: "no-store" });
@@ -58,9 +57,6 @@ async function hydrateReleaseMetadata() {
         "Tap to download & install",
       ].filter(Boolean);
       subtextEl.textContent = details.join(" • ");
-    }
-    if (mirrorEl && data.directGithubApkUrl) {
-      mirrorEl.setAttribute("href", data.directGithubApkUrl);
     }
   } catch {
     // Keep clean default labels when offline or GitHub metadata is unavailable

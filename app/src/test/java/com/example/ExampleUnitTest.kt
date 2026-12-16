@@ -412,11 +412,21 @@ class ExampleUnitTest {
         )
         assertEquals(GiftBonusVerifyResult.AlreadyRedeemed, replayRedeem)
 
-        // 9. Share message attaches GOAT.apk directly (no github.com URL) and wraps ONLY the code in backticks for 1-tap copy
+        // 9. Share message includes website download link & GOAT.apk (never github.com) and wraps ONLY the code in backticks for 1-tap copy
         val shareText = InviteGiftCodeEngine.buildInviteShareMessage(inviterName, inviterCode)
         assertTrue(shareText.contains("GOAT.apk"))
+        assertTrue(shareText.contains("https://goat.nextonlineworks.workers.dev/"))
         assertFalse("Invite share message must not expose github.com", shareText.contains("github.com", ignoreCase = true))
         assertTrue(shareText.contains("`$inviterCode`"))
+
+        val websiteShareText = InviteGiftCodeEngine.buildInviteShareMessage(
+            inviterName = inviterName,
+            inviterCode = inviterCode,
+            useWebsiteLinkOnly = true,
+        )
+        assertTrue(websiteShareText.contains("https://goat.nextonlineworks.workers.dev/"))
+        assertTrue(websiteShareText.contains("`$inviterCode`"))
+        assertEquals(inviterCode, InviteGiftCodeEngine.extractInviterCode(websiteShareText))
 
         val giftShareText = InviteGiftCodeEngine.buildGiftCodeShareMessage(inviterName, inviteeName, giftCode)
         assertTrue(giftShareText.contains("`$giftCode`"))

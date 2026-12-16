@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">GOAT</string>
     <string name="app_tagline">Tap, Play &amp; Earn GOAT Coins</string>
+    <string name="share_option_dialog_subtitle">Choose how to share GOAT &amp; your Inviter Code:</string>
+    <string name="share_website_link_title">Share Website Link &amp; Code</string>
+    <string name="share_website_link_subtitle">Fast link alternative (%1$s)</string>
+    <string name="share_installed_apk_title">Share Installed APK &amp; Code</string>
+    <string name="share_installed_apk_subtitle">Send the GOAT.apk file directly from this device</string>
+    <string name="share_option_cancel">Cancel</string>
 </resources>

@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.CurrencyExchange
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Gavel
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MonetizationOn
 import androidx.compose.material.icons.rounded.Outbox
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Phone
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.VerifiedUser
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -51,6 +53,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,11 +68,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.auth.InviteGiftCodeEngine
 import com.example.data.InviterAppliedOutcome
 import com.example.data.UserPreferences
@@ -517,6 +522,7 @@ fun WalletGiftBonusPanel(
     val extended = LocalBirrTapColors.current
     val coroutineScope = rememberCoroutineScope()
     var isPreparingApkShare by remember { mutableStateOf(false) }
+    var showShareMethodDialog by remember { mutableStateOf(false) }
 
     val nextSilentCopySequence = maxOf(preferences.inviterCodeCopyCount, claimedGiftCount) + 1
     val myInviterCode = remember(
@@ -685,37 +691,7 @@ fun WalletGiftBonusPanel(
                         Button(
                             onClick = {
                                 if (isPreparingApkShare) return@Button
-                                val msg = InviteGiftCodeEngine.buildInviteShareMessage(
-                                    inviterName = displayName,
-                                    inviterCode = myInviterCode,
-                                )
-                                // Always also copy invite message + code to clipboard so even if an app
-                                // (e.g. WhatsApp) drops EXTRA_TEXT on APK files, the user can paste in 1 tap.
-                                clipboard.setText(AnnotatedString(msg))
-                                isPreparingApkShare = true
-                                coroutineScope.launch {
-                                    try {
-                                        val apkUri = prepareShareableGoatApkUri(context)
-                                        onRecordInviterCodeCopy()
-                                        if (apkUri != null) {
-                                            onShowToast(strings.inviterCodeCopiedToast, true)
-                                            launchApkWithMessageShareSheet(
-                                                context = context,
-                                                apkUri = apkUri,
-                                                subject = strings.shareApkAndCodeCta,
-                                                message = msg,
-                                            )
-                                        } else {
-                                            launchTextShareSheet(
-                                                context = context,
-                                                subject = strings.shareApkAndCodeCta,
-                                                message = msg,
-                                            )
-                                        }
-                                    } finally {
-                                        isPreparingApkShare = false
-                                    }
-                                }
+                                showShareMethodDialog = true
                             },
                             enabled = !isPreparingApkShare,
                             shape = RoundedCornerShape(12.dp),
@@ -740,6 +716,144 @@ fun WalletGiftBonusPanel(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(strings.shareApkAndCodeCta, fontWeight = FontWeight.ExtraBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
+                    }
+
+                    if (showShareMethodDialog) {
+                        AlertDialog(
+                            onDismissRequest = { showShareMethodDialog = false },
+                            title = {
+                                Text(
+                                    text = strings.shareApkAndCodeCta,
+                                    fontWeight = FontWeight.ExtraBold,
+                                )
+                            },
+                            text = {
+                                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Text(
+                                        text = stringResource(R.string.share_option_dialog_subtitle),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Button(
+                                        onClick = {
+                                            showShareMethodDialog = false
+                                            val msg = InviteGiftCodeEngine.buildInviteShareMessage(
+                                                inviterName = displayName,
+                                                inviterCode = myInviterCode,
+                                                useWebsiteLinkOnly = true,
+                                            )
+                                            clipboard.setText(AnnotatedString(msg))
+                                            onRecordInviterCodeCopy()
+                                            onShowToast(strings.inviterCodeCopiedToast, true)
+                                            launchTextShareSheet(
+                                                context = context,
+                                                subject = strings.shareApkAndCodeCta,
+                                                message = msg,
+                                            )
+                                        },
+                                        shape = RoundedCornerShape(14.dp),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = extended.gold,
+                                            contentColor = extended.onGold,
+                                        ),
+                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .defaultMinSize(minHeight = 52.dp)
+                                            .testTag("share_website_link_option_button"),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Language,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = stringResource(R.string.share_website_link_title),
+                                                fontWeight = FontWeight.ExtraBold,
+                                            )
+                                            Text(
+                                                text = stringResource(
+                                                    R.string.share_website_link_subtitle,
+                                                    InviteGiftCodeEngine.APK_DOWNLOAD_URL,
+                                                ),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
+                                    }
+                                    OutlinedButton(
+                                        onClick = {
+                                            showShareMethodDialog = false
+                                            if (isPreparingApkShare) return@OutlinedButton
+                                            val msg = InviteGiftCodeEngine.buildInviteShareMessage(
+                                                inviterName = displayName,
+                                                inviterCode = myInviterCode,
+                                                useWebsiteLinkOnly = false,
+                                            )
+                                            clipboard.setText(AnnotatedString(msg))
+                                            isPreparingApkShare = true
+                                            coroutineScope.launch {
+                                                try {
+                                                    val apkUri = prepareShareableGoatApkUri(context)
+                                                    onRecordInviterCodeCopy()
+                                                    onShowToast(strings.inviterCodeCopiedToast, true)
+                                                    if (apkUri != null) {
+                                                        launchApkWithMessageShareSheet(
+                                                            context = context,
+                                                            apkUri = apkUri,
+                                                            subject = strings.shareApkAndCodeCta,
+                                                            message = msg,
+                                                        )
+                                                    } else {
+                                                        launchTextShareSheet(
+                                                            context = context,
+                                                            subject = strings.shareApkAndCodeCta,
+                                                            message = msg,
+                                                        )
+                                                    }
+                                                } finally {
+                                                    isPreparingApkShare = false
+                                                }
+                                            }
+                                        },
+                                        shape = RoundedCornerShape(14.dp),
+                                        border = BorderStroke(1.dp, extended.gold.copy(alpha = 0.7f)),
+                                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .defaultMinSize(minHeight = 52.dp)
+                                            .testTag("share_installed_apk_option_button"),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Share,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                        Spacer(modifier = Modifier.width(10.dp))
+                                        Column(modifier = Modifier.weight(1f)) {
+                                            Text(
+                                                text = stringResource(R.string.share_installed_apk_title),
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                            Text(
+                                                text = stringResource(R.string.share_installed_apk_subtitle),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                }
+                            },
+                            confirmButton = {},
+                            dismissButton = {
+                                TextButton(onClick = { showShareMethodDialog = false }) {
+                                    Text(stringResource(R.string.share_option_cancel))
+                                }
+                            },
+                        )
                     }
                 } else {
                     Text(
